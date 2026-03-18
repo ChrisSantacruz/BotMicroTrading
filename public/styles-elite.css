@@ -1,0 +1,677 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+.dashboard {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00ff88;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-badge {
+    font-size: 1.5rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Grid Layout */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.card {
+    background: rgba(42, 42, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 255, 136, 0.3);
+}
+
+.card-full {
+    grid-column: 1 / -1;
+}
+
+.card h2 {
+    color: #00ff88;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-success, .btn-warning, .btn-danger {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    width: 100%;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #00cc6a 0%, #009952 100%);
+    box-shadow: 0 4px 12px rgba(0, 255, 136, 0.5);
+}
+
+.btn-secondary {
+    background: #3a3a5a;
+    color: #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background: #4a4a6a;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #00ff88 0%, #00aa66 100%);
+    color: #000;
+}
+
+.btn-success:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.6);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffaa00 0%, #ff8800 100%);
+    color: #000;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #ff8800 0%, #ff6600 100%);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+}
+
+/* Input Groups */
+.input-group {
+    margin: 1rem 0;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #00ff88;
+    font-weight: 500;
+}
+
+.input-group input[type="number"],
+.input-group input[type="text"],
+.input-group input[type="range"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid rgba(0, 255, 136, 0.3);
+    background: rgba(26, 26, 46, 0.8);
+    color: #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #00ff88;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+/* Results Box */
+.results-box {
+    background: rgba(0, 255, 136, 0.1);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.results-box h3 {
+    color: #00ff88;
+    margin-bottom: 1rem;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-item.success {
+    color: #00ff88;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: rgba(26, 26, 46, 0.8);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 255, 136, 0.3);
+    margin: 0.5rem 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88 0%, #00aa66 100%);
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: 700;
+}
+
+/* Badges */
+.badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.badge-idle {
+    background: #3a3a5a;
+    color: #e0e0e0;
+}
+
+.badge-running {
+    background: #00ff88;
+    color: #000;
+}
+
+.badge-error {
+    background: #ff4444;
+    color: #fff;
+}
+
+/* Live Monitor */
+.live-monitor {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.metric {
+    background: rgba(0, 255, 136, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    display: block;
+    font-size: 1.5rem;
+    color: #00ff88;
+    font-weight: 700;
+}
+
+/* Wallets Grid */
+.wallets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.wallet-item {
+    background: rgba(0, 255, 136, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.wallet-address {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #00ff88;
+    margin-bottom: 0.5rem;
+}
+
+.wallet-balance {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #e0e0e0;
+}
+
+/* Activity Log */
+.activity-log {
+    max-height: 400px;
+    overflow-y: auto;
+    background: rgba(26, 26, 46, 0.6);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.log-entry {
+    padding: 0.5rem;
+    margin: 0.25rem 0;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.log-info {
+    background: rgba(0, 255, 136, 0.1);
+    border-left: 3px solid #00ff88;
+}
+
+.log-warning {
+    background: rgba(255, 170, 0, 0.1);
+    border-left: 3px solid #ffaa00;
+}
+
+.log-error {
+    background: rgba(255, 68, 68, 0.1);
+    border-left: 3px solid #ff4444;
+}
+
+.log-success {
+    background: rgba(0, 255, 136, 0.15);
+    border-left: 3px solid #00ff88;
+}
+
+.log-time {
+    color: #00ff88;
+    margin-right: 0.5rem;
+}
+
+/* Status Boxes */
+.status-box {
+    background: rgba(0, 255, 136, 0.1);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0.75rem 0;
+}
+
+.status-indicator .label {
+    font-weight: 600;
+    color: #a0a0a0;
+}
+
+/* Exit Mode Radio */
+.exit-mode {
+    margin: 1rem 0;
+}
+
+.exit-mode label {
+    display: block;
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    background: rgba(26, 26, 46, 0.6);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.exit-mode label:hover {
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.exit-mode input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+/* Help Text */
+.help-text {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.empty-state {
+    text-align: center;
+    color: #a0a0a0;
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* Wallet Controls */
+.wallet-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.wallet-controls button {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Manual Graduation Panel */
+.graduation-info {
+    background: rgba(0, 255, 136, 0.05);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row .label {
+    font-weight: 600;
+    color: #a0a0a0;
+}
+
+.info-row .value {
+    font-weight: 700;
+    color: #00ff88;
+}
+
+.pnl-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.pnl-value.positive {
+    color: #00ff88;
+}
+
+.pnl-value.negative {
+    color: #ff4444;
+}
+
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge.pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.badge.completed {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+}
+
+.graduation-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.graduation-controls button {
+    flex: 1;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #0a0a0a;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 255, 136, 0.3);
+}
+
+.btn-success:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.wallets-pnl-table {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wallets-pnl-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.wallets-pnl-table thead {
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.wallets-pnl-table th {
+    padding: 1rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    color: #00ff88;
+    border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+}
+
+.wallets-pnl-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wallets-pnl-table tr:hover {
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.wallet-address {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #a0a0a0;
+}
+
+.pnl-positive {
+    color: #00ff88;
+    font-weight: 600;
+}
+
+.pnl-negative {
+    color: #ff4444;
+    font-weight: 600;
+}
+
+.sell-input {
+    width: 60px;
+    padding: 0.25rem 0.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: #e0e0e0;
+    text-align: center;
+}
+
+.sell-input:focus {
+    outline: none;
+    border-color: #00ff88;
+}
+
+.wallet-status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status-holding {
+    background: rgba(33, 150, 243, 0.2);
+    color: #2196f3;
+}
+
+.status-selling {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.status-sold {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+.btn-sell-wallet {
+    padding: 0.4rem 0.8rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.btn-sell-wallet:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+}
+
+.btn-sell-wallet:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(26, 26, 46, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff88;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00cc6a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    .live-monitor {
+        grid-template-columns: 1fr;
+    }
+    
+    .wallet-controls {
+        flex-direction: column;
+    }
+    
+    .wallet-controls button {
+        width: 100%;
+    }
+
+    .wallets-pnl-table {
+        font-size: 0.8rem;
+    }
+
+    .wallets-pnl-table th,
+    .wallets-pnl-table td {
+        padding: 0.5rem 0.25rem;
+    }
+}

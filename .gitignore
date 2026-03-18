@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Variables de entorno (NUNCA subir)
+.env
+.env.local
+.env.*.local
+
+# Archivos de wallets con claves privadas (NUNCA subir)
+wallets-*.json
+wallets-rug.json
+wallets-volumen-escalonado.json
+data/wallets.json
+src/data/wallets.json
+test-wallets-*.json
+
+# Configs con datos sensibles
+elite-config.json
+devnet-config.json
+
+# Archivos generados en tests
+test-results-*.json
+comments-*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

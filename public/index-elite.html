@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Pump.fun Bot - Control Dashboard</title>
+    <link rel="stylesheet" href="styles-elite.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 Elite Pump.fun Bot</h1>
+            <div class="header-status">
+                <span id="network-status" class="status-badge">●</span>
+                <span id="network-label">Checking...</span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid-container">
+            
+            <!-- ROI Calculator Card -->
+            <div class="card">
+                <h2>💰 Calculadora de ROI</h2>
+                <div class="calculator">
+                    <div class="input-group">
+                        <label>Inversión Total (USD)</label>
+                        <input type="number" id="investment-usd" value="1700" min="100" step="100">
+                    </div>
+                    <div class="input-group">
+                        <label>Precio SOL (USD)</label>
+                        <input type="number" id="sol-price" value="179" min="1" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>ROI Objetivo (%)</label>
+                        <input type="number" id="target-roi" value="200" min="50" step="50">
+                    </div>
+                    <button class="btn-primary" onclick="calculateROI()">Calcular Ganancias</button>
+                    
+                    <div id="roi-results" class="results-box" style="display:none;">
+                        <h3>📊 Proyección:</h3>
+                        <div class="result-item">
+                            <span>Inversión:</span>
+                            <span id="result-investment">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Comisiones (~3%):</span>
+                            <span id="result-fees">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Tips Jito (~8%):</span>
+                            <span id="result-tips">-</span>
+                        </div>
+                        <div class="result-item success">
+                            <span>Ganancia Neta:</span>
+                            <span id="result-profit">-</span>
+                        </div>
+                        <div class="result-item success">
+                            <span>Total Final:</span>
+                            <span id="result-total">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy Control Card -->
+            <div class="card">
+                <h2>🎯 Control de Estrategia</h2>
+                <div class="strategy-controls">
+                    <div class="status-indicator">
+                        <span class="label">Estado:</span>
+                        <span id="strategy-status" class="badge badge-idle">Inactivo</span>
+                    </div>
+                    <div class="status-indicator">
+                        <span class="label">Progreso:</span>
+                        <div class="progress-bar">
+                            <div id="strategy-progress" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="strategy-progress-text">0%</span>
+                    </div>
+                    
+                    <button class="btn-success btn-lg" id="btn-start-strategy" onclick="startStrategy()">
+                        ▶ Iniciar Estrategia Elite
+                    </button>
+                    
+                    <button class="btn-warning btn-lg" id="btn-emergency-exit" onclick="emergencyExit()" style="display:none;">
+                        🚨 Venta de Emergencia
+                    </button>
+                </div>
+            </div>
+
+            <!-- Smart Exit Card -->
+            <div class="card">
+                <h2>🚪 Smart Exit - Venta Inteligente</h2>
+                <div class="exit-controls">
+                    <p class="help-text">Vende progresivamente sin destruir el precio</p>
+                    
+                    <div class="input-group">
+                        <label>Tiempo de Venta (minutos)</label>
+                        <input type="number" id="exit-time" value="30" min="5" max="120" step="5">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Porcentaje a Vender (%)</label>
+                        <input type="range" id="exit-percentage" min="10" max="100" value="100" 
+                               oninput="document.getElementById('exit-percentage-value').innerText = this.value + '%'">
+                        <span id="exit-percentage-value">100%</span>
+                    </div>
+                    
+                    <div class="exit-mode">
+                        <label>
+                            <input type="radio" name="exit-mode" value="progressive" checked>
+                            Progresivo (Exponencial)
+                        </label>
+                        <label>
+                            <input type="radio" name="exit-mode" value="linear">
+                            Lineal (Uniforme)
+                        </label>
+                    </div>
+                    
+                    <button class="btn-danger btn-lg" id="btn-smart-exit" onclick="executeSmartExit()">
+                        💸 Ejecutar Smart Exit
+                    </button>
+                    
+                    <div id="exit-status" class="status-box" style="display:none;">
+                        <h4>Estado de Venta:</h4>
+                        <div id="exit-info"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Monitor Card -->
+            <div class="card">
+                <h2>📊 Monitor en Vivo</h2>
+                <div class="live-monitor">
+                    <div class="metric">
+                        <span class="metric-label">Wallets Activas:</span>
+                        <span id="active-wallets" class="metric-value">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Operaciones:</span>
+                        <span id="operations-count" class="metric-value">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Volumen Generado:</span>
+                        <span id="volume-generated" class="metric-value">$0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Comentarios IA:</span>
+                        <span id="comments-posted" class="metric-value">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">TPS Red:</span>
+                        <span id="network-tps" class="metric-value">-</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Tip Jito Actual:</span>
+                        <span id="current-tip" class="metric-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Graduation Control Card -->
+            <div class="card card-full" id="graduation-panel" style="display:none;">
+                <h2>🎓 Control Manual de Graduación</h2>
+                <div class="graduation-info">
+                    <div class="info-row">
+                        <span class="label">Token:</span>
+                        <span id="grad-token-address" class="value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Pool Raydium:</span>
+                        <span id="grad-pool-address" class="value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Tiempo Graduación:</span>
+                        <span id="grad-time" class="value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Auto-Snipe 0.1 SOL:</span>
+                        <span id="grad-snipe-status" class="value badge">Pendiente</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">P&L Total:</span>
+                        <span id="grad-total-pnl" class="value pnl-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">ROI Total:</span>
+                        <span id="grad-total-roi" class="value pnl-value">-</span>
+                    </div>
+                </div>
+
+                <div class="graduation-controls">
+                    <button class="btn-primary" onclick="refreshPnL()">🔄 Actualizar P&L</button>
+                    <button class="btn-success" onclick="executeSmartSellAll()" id="btn-sell-all">
+                        💎 Ejecutar Ventas Inteligentes
+                    </button>
+                </div>
+
+                <div class="wallets-pnl-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Wallet</th>
+                                <th>Balance Tokens</th>
+                                <th>Valor (SOL)</th>
+                                <th>Inversión</th>
+                                <th>P&L (SOL)</th>
+                                <th>P&L (%)</th>
+                                <th>Vender (%)</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wallets-pnl-body">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Wallets Management Card -->
+            <div class="card card-full">
+                <h2>👛 Gestión de Wallets</h2>
+                <div class="wallet-controls">
+                    <button class="btn-secondary" onclick="generateWallets()">Generar Wallets</button>
+                    <button class="btn-secondary" onclick="loadWallets()">Cargar Wallets</button>
+                    <button class="btn-secondary" onclick="checkBalances()">Verificar Balances</button>
+                </div>
+                <div id="wallets-list" class="wallets-grid">
+                    <p class="empty-state">No hay wallets cargadas</p>
+                </div>
+            </div>
+
+            <!-- Activity Log Card -->
+            <div class="card card-full">
+                <h2>📝 Log de Actividad</h2>
+                <div id="activity-log" class="activity-log">
+                    <div class="log-entry log-info">
+                        <span class="log-time">[Inicio]</span>
+                        <span class="log-message">Sistema inicializado. Listo para operar.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app-elite.js"></script>
+</body>
+</html>
